@@ -1,0 +1,19 @@
+{
+  "name": "project_managment_platform",
+  "version": "1.0.0",
+  "description": "it is platform for managing proejcets for the beginners",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "keywords": [
+    "backend_proj",
+    "node_js"
+  ],
+  "author": "krishna ghogare",
+  "license": "ISC",
+  "devDependencies": {
+    "prettier": "3.8.1"
+  }
+}
