@@ -33,8 +33,18 @@ app.use("/api/v1/healthcheck", healthCheckRouter);
 // importing the user registration router
 import registrationRouter from "./routes/auth.routes.js";
 
+
 // listining for using registration
 app.use("/api/v1/auth", registrationRouter);
+
+// importing the project router
+import projectRouter from "./routes/project.routes.js";
+app.use("/api/v1/projects", projectRouter);
+
+// importing the task router
+import taskRouter from "./routes/tasks.routes.js";
+// listining for work related for task
+app.use("/api/v1/tasks",taskRouter);
 
 app.get("/", (req, res) => {
   res.send("this is the homepage");

@@ -1,4 +1,5 @@
 import { body } from "express-validator";
+import { AvailableUserRole, UserRolesEnum } from "../utils/constants.js";
 
 // validatng  the registration data
 const userRegistrationValidator = () => {
@@ -61,10 +62,80 @@ const userResetForgotPasswordValidator = () => {
     body("newPassword").notEmpty().withMessage("new password cant be empty"),
   ];
 };
+
+// validator for creating the project
+const createProjectValidator = () => {
+  return [
+    body("name").notEmpty().withMessage("Name is required"),
+    body("description").optional(),
+  ];
+};
+const addMembersToProjectValidator = () => {
+  return [
+    body("email")
+      .trim()
+      .notEmpty()
+      .withMessage("Email is required")
+      .isEmail()
+      .withMessage("Invalid email"),
+
+    body("role")
+      .notEmpty()
+      .withMessage("Role is required")
+      .isIn(UserRolesEnum)
+      .withMessage("invalid role"),
+  ];
+};
+
+const createTaskValidator=()=>
+{  return [
+     body("title")
+     .trim()
+     .notEmpty()
+     .withMessage("Title is required"),
+
+     body("description")
+     .trim()
+     .notEmpty()
+     .withMessage("description is required"),
+
+     body("assignedTo")
+     .trim()
+     .notEmpty()
+     .withMessage("assigned to is required")
+]
+}
+const createSubTaskValidator=()=>
+{
+  return [
+    body("title")
+       .trim()
+       .notEmpty()
+       .withMessage("title is required")
+  ]
+}
+
+const updateSubTaskValidator=()=>
+{
+   return [
+    body("title")
+      .optional(),
+    
+    body("isComplete")
+       .optional()
+      .isBoolean()
+      .withMessage("complete status must be either true or false")
+   ]
+}
 export {
   userRegistrationValidator,
   userLoginValidator,
   userChangeCurrentPasswordValiator,
   userForgotPasswordValidator,
   userResetForgotPasswordValidator,
+  createProjectValidator,
+  addMembersToProjectValidator,
+  createTaskValidator,
+  createSubTaskValidator,
+  updateSubTaskValidator,
 };

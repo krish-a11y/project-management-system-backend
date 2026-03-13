@@ -5,10 +5,12 @@ import { ApiError } from "../utils/api_error-response.js";
 
 // for checking in the database whether the user with the access token exist
 import { User } from "../models/user.models.js";
+import { ProjectMemeber } from "../models/projectmember.models.js";
 import { asyncHandler } from "../utils/async-handler.js";
 
 // for decoding the access token
 import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
 
 // function that verify JWT
 export const verifyJWT = asyncHandler(async (req, res, next) => {
@@ -45,3 +47,46 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Invalid  access Token");
   }
 });
+
+// function which check the authorization of the user to do the changes in the project
+export const validateProjectPermission = (roles = []) => {//the array will be consisting of the roles that can do the changes to the project
+  asyncHandler(async (req, res, next) => {
+
+    // extracting the project id from the URL
+    const { projectId } = req.params;
+
+    // if the URL dont have the project id
+    if (!projectId) {
+      throw new ApiError(400, "Project ID missing");
+    }
+
+    // checking if the project member with the given projct id and user exist or not
+    const project=await ProjectMemeber.findOne({
+      user: new mongoose.Types.ObjectId(req.user._id),//user if extracted with the help of verifyjwt
+      project: new mongoose.Types.ObjectId(projectId),
+    });
+    
+    // if the member dont exist
+    if(!project)
+    {
+      throw new ApiError(400,"Project not found");
+    }
+
+    // finding the role of that project member
+    const givenRole=project?.role;
+
+    // appending the role to the request
+    req.user.role=givenRole;
+
+    // if the role of the project member is not in the roles that is the project member dont have the permission to do the changes
+    if(!roles.includes(givenRole))
+    {
+      throw new ApiError(403,"You dont have permission to perform this action")
+    }
+    // passing the control to next function or middleware
+     next();
+
+  });
+};
+
+
