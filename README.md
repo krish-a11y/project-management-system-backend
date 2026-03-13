@@ -1,118 +1,122 @@
-# Project Management System
+# Project Management Backend API
 
-A full-stack Project Management / Task Manager application built using the MERN stack (MongoDB, Express.js, React.js, Node.js).
-The application allows users to create projects, manage tasks, and track subtasks efficiently.
+This project is a backend API for a Project Management system built using Node.js, Express.js, and MongoDB.
+The API allows users to manage projects, tasks, and subtasks while providing authentication, input validation, and structured error handling.
+
+The application follows a modular architecture with separate controllers, models, routes, and middleware to maintain clean and scalable backend code.
 
 ---
 
 ## Features
 
+* User authentication
 * Create and manage projects
-* Add, update, and delete tasks
+* Create, update, and delete tasks
 * Manage subtasks inside tasks
 * Mark subtasks as completed
-* RESTful API architecture
+* RESTful API design
 * Input validation using Express Validator
 * Centralized error handling
-* Modular backend structure
+* Health check endpoint
 
 ---
 
 ## Tech Stack
 
-### Frontend
-
-* React.js
-* Axios
-* CSS / Tailwind CSS
-
-### Backend
+Backend
 
 * Node.js
 * Express.js
 * MongoDB
 * Mongoose
 
-### Tools
+Other Tools
 
 * Express Validator
-* Postman
-* Git & GitHub
+* Postman (API testing)
 
 ---
 
 ## Project Structure
 
 ```
-project-management-system
+src
 │
-├── backend
-│   ├── controllers
-│   ├── models
-│   ├── routes
-│   ├── middlewares
-│   ├── validators
-│   └── server.js
+├── controllers
+│   ├── auth.controllers.js
+│   ├── project.controllers.js
+│   ├── task.controllers.js
+│   └── healthcheck.controllers.js
 │
-├── frontend
-│   ├── src
-│   └── components
+├── models
+│   ├── project.models.js
+│   ├── task.models.js
+│   └── subtask.models.js
 │
-├── package.json
-└── README.md
+├── routes
+├── middlewares
+├── validators
+└── utils
 ```
 
 ---
 
 ## Installation
 
-### Clone the repository
+Clone the repository
 
 ```
-git clone https://github.com/your-username/project-management-system.git
+git clone https://github.com/your-username/project-management-backend.git
 ```
 
-### Navigate to the project directory
+Navigate to the project folder
 
 ```
-cd project-management-system
+cd project-management-backend
 ```
 
-### Install dependencies
-
-Backend
+Install dependencies
 
 ```
-cd backend
-npm install
-```
-
-Frontend
-
-```
-cd frontend
 npm install
 ```
 
 ---
 
-## Running the Project
+## Environment Variables
 
-Start the backend server
+Create a `.env` file in the root directory and add the following variables:
+
+```
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+---
+
+## Running the Server
+
+Start the development server
 
 ```
 npm run dev
 ```
 
-Start the frontend
+or
 
 ```
-npm start
+node server.js
 ```
 
 ---
 
 ## API Endpoints
+
+### Authentication
+
+* POST /auth/register → Register a new user
+* POST /auth/login → Login user
 
 ### Projects
 
@@ -123,24 +127,18 @@ npm start
 ### Tasks
 
 * POST /tasks → Create task
-* GET /tasks/:projectId → Get tasks of a project
+* GET /tasks/:projectId → Get tasks for a project
 * DELETE /tasks/:taskId → Delete task
 
-### SubTasks
+### Subtasks
 
 * POST /subtasks → Create subtask
 * PATCH /subtasks/:subTaskId → Update subtask
 * DELETE /subtasks/:subTaskId → Delete subtask
 
----
+### Health Check
 
-## Future Improvements
-
-* User authentication (JWT)
-* Team collaboration
-* Task deadlines
-* Kanban board (drag and drop tasks)
-* Notifications
+* GET /healthcheck → Check server status
 
 ---
 
@@ -148,4 +146,4 @@ npm start
 
 Krishna Ghogare
 
-GitHub: https://github.com/krish-a11y
+GitHub : https://github.com/krish-a11y
